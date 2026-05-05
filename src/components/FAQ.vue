@@ -234,45 +234,8 @@ onMounted(() => {
   transform: translateY(-10px);
 }
 
-@media (max-width: 768px) {
-  .faq-question {
-    padding: 1.25rem 1.5rem;
-    font-size: 1rem;
-  }
-  .faq-answer {
-    padding: 0 1.5rem 1.25rem;
-  }
-}
-
 @media (max-width: 480px) {
-  .faq-question {
-    padding: 1rem 1.25rem;
-    font-size: 0.9rem;
-    gap: 0.5rem;
-  }
-  .faq-answer {
-    padding: 0 1.25rem 1rem;
-  }
-  .faq-icon {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-  }
-}
-
-@media (max-width: 375px) {
-  .faq-question {
-    padding: 0.875rem 1rem;
-    font-size: 0.85rem;
-  }
-  .faq-answer {
-    padding: 0 1rem 0.875rem;
-  }
-}
-
-@media (max-width: 320px) {
-  .faq-question {
-    font-size: 0.8rem;
-  }
+  .faq-question { padding: 1rem; font-size: 0.875rem; }
+  .faq-answer { padding: 0 1rem 1rem; }
 }
 </style>

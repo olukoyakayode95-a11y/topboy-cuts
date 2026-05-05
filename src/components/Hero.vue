@@ -64,10 +64,7 @@ const goToServices = () => {
 
 .hero-background {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   z-index: 0;
 }
 
@@ -78,184 +75,118 @@ const goToServices = () => {
   object-position: center;
 }
 
-.hero::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image: 
-    repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      rgba(212, 175, 55, 0.03) 2px,
-      rgba(212, 175, 55, 0.03) 4px
-    );
-  pointer-events: none;
-}
-
 .hero-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(10, 10, 10, 0.85) 0%,
-    rgba(10, 10, 10, 0.7) 50%,
-    rgba(10, 10, 10, 0.85) 100%
-  );
+  inset: 0;
+  background: rgba(10,10,10,0.75);
   z-index: 1;
-  pointer-events: none;
 }
 
 .hero-content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   text-align: center;
-  padding: 8rem 0 4rem;
+  padding: 5rem 0 3rem;
+  width: 100%;
   opacity: 0;
   transform: translateY(30px);
   transition: all 1s ease-out;
 }
 
-.hero-content.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+.hero-content.visible { opacity: 1; transform: translateY(0); }
 
 .hero-subtitle {
-  font-size: 0.875rem;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.2em;
-  color: var(--accent-gold);
-  margin-bottom: 1.5rem;
+  color: #d4af37;
+  margin-bottom: 1rem;
   text-transform: uppercase;
 }
 
 .hero-title {
-  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-size: 2rem;
   font-weight: 700;
-  line-height: 1.1;
-  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
   background: linear-gradient(135deg, #ffffff 0%, #d4af37 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  padding: 0 1rem;
 }
 
 .hero-description {
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  max-width: 700px;
-  margin: 0 auto 3rem;
-  line-height: 1.8;
-  color: var(--text-secondary);
+  font-size: 0.95rem;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  line-height: 1.7;
+  color: #b0b0b0;
+  padding: 0 1rem;
 }
 
 .hero-buttons {
   display: flex;
-  gap: 1.5rem;
-  justify-content: center;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+  padding: 0 1.5rem;
 }
 
-.scroll-indicator {
-  position: absolute;
-  bottom: 3rem;
-  left: 50%;
-  transform: translateX(-50%);
-  animation: bounce 2s infinite;
+.hero-buttons button { width: 100%; max-width: 320px; }
+
+.scroll-indicator { display: none; }
+
+@media (min-width: 640px) {
+  .hero-content { padding: 7rem 0 4rem; }
+  .hero-title { font-size: 2.75rem; }
+  .hero-subtitle { font-size: 0.8rem; }
+  .hero-buttons { flex-direction: row; justify-content: center; }
+  .hero-buttons button { width: auto; }
+  .scroll-indicator {
+    display: block;
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s infinite;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-content { padding: 8rem 0 4rem; }
+  .hero-title { font-size: 4rem; }
+  .hero-description { font-size: 1.125rem; }
 }
 
 .mouse {
-  width: 30px;
-  height: 50px;
-  border: 2px solid var(--accent-gold);
-  border-radius: 15px;
+  width: 28px;
+  height: 45px;
+  border: 2px solid #d4af37;
+  border-radius: 14px;
   position: relative;
 }
 
 .mouse::before {
   content: '';
   position: absolute;
-  top: 8px;
+  top: 6px;
   left: 50%;
   transform: translateX(-50%);
   width: 4px;
   height: 8px;
-  background-color: var(--accent-gold);
+  background-color: #d4af37;
   border-radius: 2px;
-  animation: scroll 1.5s infinite;
+  animation: scrollAnim 1.5s infinite;
 }
 
 @keyframes bounce {
-  0%, 100% {
-    transform: translateX(-50%) translateY(0);
-  }
-  50% {
-    transform: translateX(-50%) translateY(-10px);
-  }
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-8px); }
 }
 
-@keyframes scroll {
-  0% {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(-50%) translateY(15px);
-  }
-}
-
-@media (max-width: 768px) {
-  .hero-content {
-    padding: 6rem 0 3rem;
-  }
-  .hero-buttons {
-    flex-direction: column;
-    align-items: center;
-  }
-  .hero-buttons button {
-    width: 100%;
-    max-width: 300px;
-  }
-  .scroll-indicator {
-    bottom: 2rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .hero-content {
-    padding: 5rem 0 3rem;
-  }
-  .hero-subtitle {
-    font-size: 0.75rem;
-    letter-spacing: 0.15em;
-  }
-  .hero-buttons button {
-    max-width: 100%;
-  }
-  .scroll-indicator {
-    display: none;
-  }
-}
-
-@media (max-width: 375px) {
-  .hero-content {
-    padding: 4.5rem 0 2.5rem;
-  }
-  .hero-description {
-    font-size: 0.9rem;
-  }
-}
-
-@media (max-width: 320px) {
-  .hero-content {
-    padding: 4rem 0 2rem;
-  }
+@keyframes scrollAnim {
+  0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(12px); }
 }
 </style>

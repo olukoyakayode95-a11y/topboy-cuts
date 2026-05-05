@@ -157,8 +157,21 @@ onMounted(() => {
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .services-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
 }
 
 .service-card {
@@ -267,47 +280,10 @@ onMounted(() => {
   box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
 }
 
-@media (max-width: 768px) {
-  .services-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-  .service-card {
-    padding: 2rem 1.5rem;
-  }
-}
-
 @media (max-width: 480px) {
-  .services-grid {
-    gap: 1rem;
-  }
-  .service-card {
-    padding: 1.75rem 1.25rem;
-  }
-  .service-title {
-    font-size: 1.25rem;
-  }
-  .service-price {
-    font-size: 1.5rem;
-  }
-  .btn-service {
-    width: 100%;
-  }
-}
-
-@media (max-width: 375px) {
-  .service-card {
-    padding: 1.5rem 1rem;
-  }
-  .section-header {
-    margin-bottom: 2rem;
-  }
-}
-
-@media (max-width: 320px) {
-  .service-icon {
-    width: 48px;
-    height: 48px;
-  }
+  .service-card { padding: 1.75rem 1.25rem; }
+  .service-title { font-size: 1.25rem; }
+  .service-price { font-size: 1.5rem; }
+  .btn-service { width: 100%; }
 }
 </style>

@@ -162,8 +162,21 @@ onMounted(() => {
 
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 480px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .team-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
 }
 
 .team-card {
@@ -295,36 +308,5 @@ onMounted(() => {
   color: var(--text-secondary);
 }
 
-@media (max-width: 768px) {
-  .team-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-  }
-}
 
-@media (max-width: 480px) {
-  .team-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-  }
-  .team-info {
-    padding: 1.25rem;
-  }
-  .team-name {
-    font-size: 1.125rem;
-  }
-}
-
-@media (max-width: 375px) {
-  .team-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-}
-
-@media (max-width: 320px) {
-  .team-info {
-    padding: 1rem;
-  }
-}
 </style>

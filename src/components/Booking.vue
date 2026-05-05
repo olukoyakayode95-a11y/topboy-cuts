@@ -224,18 +224,41 @@ onMounted(() => {
 }
 
 .booking-content {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
   opacity: 0;
   transform: translateY(50px);
   transition: all 0.8s ease-out;
 }
 
-.booking-content.visible {
-  opacity: 1;
-  transform: translateY(0);
+.booking-content.visible { opacity: 1; transform: translateY(0); }
+
+.booking-form-container {
+  background-color: var(--primary-bg);
+  padding: 1.5rem;
+  border: 1px solid var(--border-color);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .form-row { grid-template-columns: 1fr 1fr; }
+  .booking-form-container { padding: 2rem; }
+}
+
+@media (min-width: 1024px) {
+  .booking-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .booking-form-container { padding: 3rem; }
 }
 
 .section-label {
@@ -323,21 +346,9 @@ onMounted(() => {
   line-height: 1.6;
 }
 
-.booking-form-container {
-  background-color: var(--primary-bg);
-  padding: 3rem;
-  border: 1px solid var(--border-color);
-}
-
 .booking-form {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-}
-
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
 }
 
@@ -378,50 +389,5 @@ onMounted(() => {
 
 .btn-full {
   width: 100%;
-}
-
-@media (max-width: 968px) {
-  .booking-content {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-  }
-  .booking-form-container {
-    padding: 2rem;
-  }
-  .form-row {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 480px) {
-  .booking-form-container {
-    padding: 1.5rem 1.25rem;
-  }
-  .contact-icon {
-    width: 48px;
-    height: 48px;
-  }
-  .contact-icon svg {
-    width: 22px;
-    height: 22px;
-  }
-}
-
-@media (max-width: 375px) {
-  .booking-form-container {
-    padding: 1.25rem 1rem;
-  }
-  .contact-item {
-    gap: 1rem;
-  }
-  .booking-info h2 {
-    font-size: 1.5rem;
-  }
-}
-
-@media (max-width: 320px) {
-  .booking-form-container {
-    padding: 1rem 0.875rem;
-  }
 }
 </style>
