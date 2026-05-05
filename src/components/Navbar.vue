@@ -142,7 +142,7 @@ onUnmounted(() => {
   text-transform: uppercase;
 }
 
-/* Mobile menu - hidden by default */
+/* Mobile menu - hidden off screen by default */
 .nav-links {
   position: fixed;
   top: 0;
@@ -161,9 +161,13 @@ onUnmounted(() => {
   z-index: 1000;
   display: flex;
   overflow-y: auto;
+  visibility: hidden;
 }
 
-.nav-links.mobile-open { right: 0; }
+.nav-links.mobile-open {
+  right: 0;
+  visibility: visible;
+}
 
 .nav-links a {
   font-size: 1rem;
